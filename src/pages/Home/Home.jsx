@@ -79,7 +79,7 @@ export default function Home() {
         <motion.h2 variants={itemVariants}>What clients say</motion.h2>
         <Testimonials />
       </motion.section>
-      <Newsletter />
+      {/*<Newsletter />*/}
     </div>
   )
 }

@@ -106,7 +106,7 @@ const About = () => {
                 <Testimonials />
             </div>
 
-            <Newsletter />
+            {/*<Newsletter />*/}
         </div>
     );
 }
