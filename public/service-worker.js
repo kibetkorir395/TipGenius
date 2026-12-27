@@ -1,4 +1,4 @@
-const CACHE_NAME = 'goal-genius-cache';
+const CACHE_NAME = 'tip-genius-cache';
 const urlsToCache = [
     '/',
     '/index.html',
@@ -94,6 +94,6 @@ self.addEventListener('push', (event) => {
         badge: '/logo128.png'
     };
     event.waitUntil(
-        self.registration.showNotification('GOAL GENIUS', options)
+        self.registration.showNotification('TIP GENIUS', options)
     );
 });

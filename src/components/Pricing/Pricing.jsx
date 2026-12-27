@@ -91,7 +91,7 @@ export default function Pricing() {
               <NavLink
                 className="btn btn-subscribe"
                 style={{ backgroundColor: pricing.color }}
-                state={{ from: location, subscription: pricing }}
+                state={{ to: "/subscribe", subscription: pricing }}
                 to={"/subscribe"}
               >
                 Subscribe Now

@@ -52,11 +52,11 @@ const About = () => {
     return (
         <div className="about">
             <ScrollToTop />
-            <AppHelmet title={"About"}/>
+            <AppHelmet title={"About"} />
 
             <div className="about-hero">
                 <div className="about-hero-content">
-                    <h1>About Goal Genius</h1>
+                    <h1>About Tip Genius</h1>
                     <p>Your ultimate destination for accurate match forecasts, insightful analysis, and real-time updates. Whether you're a football enthusiast or a seasoned bettor, our platform offers something special for everyone.</p>
                 </div>
             </div>

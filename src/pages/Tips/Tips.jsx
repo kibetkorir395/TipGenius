@@ -93,7 +93,7 @@ export default function Tips() {
   useEffect(() => {
     let dates = [];
     const today = new Date();
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 5; i++) {
       let date = new Date(today);
       date.setDate(date.getDate() - i);
       const year = date.getFullYear();
@@ -155,7 +155,7 @@ export default function Tips() {
   }, [tips]);
 
   useEffect(() => {
-    if (user && ['kkibetkkoir@gmail.com', 'charleykibet254@gmail.com', 'coongames8@gmail.com'].includes(user.email)) {
+    if (user && ['kkibetkkoir@gmail.com', 'charleykibet254@gmail.com'].includes(user.email)) {
       setAdmin(true);
     } else {
       setAdmin(false);
@@ -208,7 +208,7 @@ export default function Tips() {
         </div>
       </div>
 
-      <NavLink to={`${user && user.isPremium ? '/plans' : "/pricing"}`} className={"subscribe-btn"}>
+      {/*<NavLink to={`${"/pricing"}`} className={"subscribe-btn"}>
         <Crown size={16} />
         SUBSCRIBE TO VIEW TIPS
       </NavLink>
@@ -223,7 +223,7 @@ export default function Tips() {
             {typeLabels[type]}
           </button>
         ))}
-      </div>
+      </div>*/}
 
       {loading && <Loader />}
       {!loading && (
@@ -260,6 +260,7 @@ export default function Tips() {
                       tip={tip}
                       timeSlot={timeSlotDescription}
                       isAdmin={isAdmin}
+                      isUserPremium={user?.isPremium ?? false}
                       plan={user && user.plan ? user.plan : null}
                       today={formatDate(days[days.length - 1])}
                     />
@@ -270,6 +271,25 @@ export default function Tips() {
           })}
         </>
       )}
+
+      {(!tips || !(tips.length > 0)) && <div style={{
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "space-evenly"
+      }}>
+        <ScrollToTop />
+        <h1>No MATCHES FOUND!</h1>
+        <h2 className='sub-heading'>Come back Later</h2>
+        <button onClick={() => {
+          window.location.reload();
+        }} className='btn'>Refresh</button>
+      </div>}
+      <NavLink to={`${"/pricing"}`} className={"subscribe-btn"}>
+        <Crown size={16} />
+        SUBSCRIBE TO VIEW TIPS
+      </NavLink>
     </div>
   );
 }

@@ -19,13 +19,13 @@ const Navbar = () => {
     { path: '/', label: 'Home' },
     { path: '/pricing', label: 'Pricing' },
     { path: '/tips', label: 'Tips' },
-    { path: '/news', label: 'News' },
+    //{ path: '/news', label: 'News' },
     { path: '/about', label: 'About' },
   ];
 
   const adminLinks = [
     { path: '/add-tip', label: 'Add Tip' },
-    { path: '/add-post', label: 'Add Post' },
+    //{ path: '/add-post', label: 'Add Post' },
     { path: '/users', label: 'Users' },
   ];
 
@@ -38,7 +38,7 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    if (user && ['kkibetkkoir@gmail.com', 'charleykibet254@gmail.com', 'coongames8@gmail.com'].includes(user.email)) {
+    if (user && ['kkibetkkoir@gmail.com', 'charleykibet254@gmail.com'].includes(user.email)) {
       setIsAdmin(true);
     } else {
       setIsAdmin(false);
@@ -64,7 +64,7 @@ const Navbar = () => {
     >
       <div className="navbar-container">
         <Link to="/" className="navbar-logo">
-          <span className="logo-text">GOAL</span>
+          <span className="logo-text">TIP</span>
           <span className="logo-text accent">GENIUS</span>
         </Link>
 
@@ -78,7 +78,7 @@ const Navbar = () => {
               {link.label}
             </Link>
           ))}
-          
+
           {isAdmin && (
             <div className="dropdown">
               <span className="nav-link dropdown-trigger">

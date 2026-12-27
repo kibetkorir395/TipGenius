@@ -13,7 +13,7 @@ const ProtectedAuthRoute = ({ children }) => {
 
   useEffect(() => {
     if (user) {
-      const previousPath = location.state?.from || '/';
+      const previousPath = location.state?.to || '/';
       navigate(previousPath, { replace: true });
     }
   }, [user, navigate, location]);

@@ -59,6 +59,7 @@
 
       -ms-overflow-style: none;
       scrollbar-width: none;
+
       &::-webkit-scrollbar {
         display: none;
       }
@@ -96,7 +97,8 @@
           color: var(--lite);
           box-shadow: 0 4px 12px rgba(5, 146, 18, 0.2);
 
-          .day-name, .day-date {
+          .day-name,
+          .day-date {
             color: var(--lite);
           }
         }

@@ -1,4 +1,4 @@
-const PAYMENT_API_BASE = 'https://payment-api-production-ea97.up.railway.app/api';
+const PAYMENT_API_BASE = 'https://genuine-flow-production-b0ae.up.railway.app/api';
 
 /**
  * Initialize M-Pesa payment via payment API

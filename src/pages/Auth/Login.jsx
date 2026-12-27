@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate, useLocation } from 'react-router-dom';
 import './Auth.scss'
-import { signInUser } from '../../firebase';
+import { getUser, signInUser } from '../../firebase';
 import AppHelmet from '../AppHelmet';
 import ScrollToTop from '../ScrollToTop';
-import { notificationState } from '../../recoil/atoms';
-import { useSetRecoilState } from 'recoil';
+import { notificationState, userState } from '../../recoil/atoms';
+import { useSetRecoilState, useRecoilState } from 'recoil';
 import ResetPasswordModal from './ResetPassword';
 import { motion } from 'framer-motion';
 import { Mail, Lock, LogIn } from 'lucide-react';
@@ -14,18 +14,29 @@ export const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showReset, setShowReset] = useState(false);
+  const [processing, setProcessing] = useState(false);
+  const [user, setUser] = useRecoilState(userState);
   const setNotification = useSetRecoilState(notificationState);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const to = location.state?.to || '/subscribe';
 
   const handleLogin = (e) => {
     e.preventDefault();
     if (email && password) {
-      signInUser(email, password, setNotification)
+      setProcessing(true);
+      const refreshUser = async (email) => {
+        await getUser(email, setUser);
+      };
+      signInUser(email, password, setNotification, navigate, to, refreshUser, location.state); // Pass navigate
+      setProcessing(false);
     } else {
       setNotification({
         isVisible: true,
         type: 'warning',
         message: "You have entered an invalid email address!",
       });
+      setProcessing(false);
     };
   }
 
@@ -64,8 +75,8 @@ export const Login = () => {
           </button>
         </div>
 
-        <button type='submit' className='btn btn-full'>
-          <LogIn size={16} /> Sign In
+        <button type='submit' className='btn btn-full' disabled={processing}>
+          <LogIn size={16} /> {processing ? 'Signing In...' : 'Sign In'}
         </button>
       </motion.form>
       <span>

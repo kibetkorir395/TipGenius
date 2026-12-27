@@ -257,8 +257,13 @@
   }
 
   @keyframes spin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
   }
 }
 
@@ -280,7 +285,7 @@
         font-size: 0.8rem;
 
         span {
-          display: none;
+          // display: none;
         }
       }
     }

@@ -7,6 +7,7 @@ import Pricing from '../../components/Pricing/Pricing';
 import NewsItem from '../../components/NewsItem/NewsItem';
 import Testimonials from '../../components/Testimonials/Testimonials';
 import Flyer from '../../components/Flyer.jsx/Flyer';
+import Tips from '../Tips/Tips';
 import ScrollToTop from '../ScrollToTop';
 import { getNews } from '../../firebase';
 import { useSetRecoilState } from 'recoil';
@@ -44,8 +45,9 @@ export default function Home() {
       <ScrollToTop />
       <AppHelmet title={""} />
       <AlertAction />
-      <Slider />
-      <Featured />
+      {/*<Slider />
+      <Featured />*/}
+      <Tips />
       <Pricing />
       {news.length > 0 && (
         <motion.section

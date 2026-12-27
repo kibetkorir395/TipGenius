@@ -15,7 +15,7 @@ const Footer = () => {
     const [isAdmin, setIsAdmin] = useState(false);
 
     useEffect(() => {
-        if (user && ['kkibetkkoir@gmail.com', 'charleykibet254@gmail.com', 'coongames8@gmail.com'].includes(user.email)) {
+        if (user && ['kkibetkkoir@gmail.com', 'charleykibet254@gmail.com'].includes(user.email)) {
             setIsAdmin(true);
         } else {
             setIsAdmin(false);
@@ -33,15 +33,9 @@ const Footer = () => {
             links: [
                 { label: 'Tips', path: '/tips' },
                 { label: 'Pricing', path: '/pricing' },
-                { label: 'News', path: '/news' },
-            ]
-        },
-        {
-            title: 'Company',
-            links: [
+                //{ label: 'News', path: '/news' },
                 { label: 'About', path: '/about' },
-                { label: 'Contact', path: '/contact' },
-                { label: 'FAQ', path: '/about#faq' },
+                { label: 'FAQ', path: '/about#faq' }
             ]
         },
         {
@@ -49,15 +43,17 @@ const Footer = () => {
             links: user ? [
                 { label: 'Dashboard', path: '/tips' },
                 { label: 'Logout', path: '#', action: handleLogout },
+                { label: 'Contact', path: '/contact' },
             ] : [
                 { label: 'Login', path: '/login' },
                 { label: 'Register', path: '/register' },
+                { label: 'Contact', path: '/contact' },
             ],
         },
     ];
 
     return (
-        <motion.footer 
+        <motion.footer
             className="footer"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -67,10 +63,10 @@ const Footer = () => {
             <div className="footer-container">
                 <div className="footer-main">
                     <div className="footer-brand">
-                        <h3 className="gradient-text">GOAL GENIUS</h3>
+                        <h3 className="gradient-text">TIP GENIUS</h3>
                         <p>Expert football predictions and tips for smarter betting decisions. Your trusted partner for accurate match forecasts.</p>
                         <div className="footer-socials">
-                            {socialUrls.map(social => (
+                            {/*socialUrls.map(social => (
                                 <motion.a
                                     key={social.id}
                                     href={social.url}
@@ -82,7 +78,7 @@ const Footer = () => {
                                 >
                                     {social.icon}
                                 </motion.a>
-                            ))}
+                            ))*/}
                         </div>
                     </div>
 
@@ -116,9 +112,9 @@ const Footer = () => {
                 </div>
 
                 <div className="footer-bottom">
-                    <p>&copy; {new Date().getFullYear()} Goal Genius. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Tip Genius. All rights reserved.</p>
                     <div className="footer-meta">
-                        <span><Mail size={14} /> support@goalgenius.com</span>
+                        <span><Mail size={14} /> support@tipgenius.com</span>
                         <span><MapPin size={14} /> Kenya</span>
                     </div>
                 </div>

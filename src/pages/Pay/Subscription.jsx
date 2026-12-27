@@ -21,7 +21,7 @@ const PAYMENT_METHODS = {
 export default function Subscription() {
   const [user, setUser] = useRecoilState(userState);
   const [loading, setLoading] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHODS.PAYSTACK);
+  const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHODS.MPESA);
   const [phone, setPhone] = useState('');
   const [paymentStatus, setPaymentStatus] = useState(null);
   const [pollCount, setPollCount] = useState(0);
@@ -58,7 +58,7 @@ export default function Subscription() {
     }, setNotification).then(() => {
       getUser(user.email, setUser);
     }).then(() => {
-      navigate("/plans", { replace: true });
+      navigate("/tips", { replace: true });
     });
   }, [user, subscription, setNotification, setUser, navigate]);
 
@@ -88,7 +88,7 @@ export default function Subscription() {
 
     try {
       const result = await initializePayment({
-        email: user?.email || 'guest@goalgenius.com',
+        email: user?.email || 'guest@tipgenius.com',
         amount: data?.price || subscription?.price || 500,
         phone,
         activationType: subscription?.plan || '1X2',
@@ -150,12 +150,12 @@ export default function Subscription() {
 
   const paystackProps = {
     reference: (new Date()).getTime().toString(),
-    email: user?.email || "guest@goalgenius.com",
+    email: user?.email || "guest@tipgenius.com",
     amount: (data?.price || subscription?.price || 500) * 100,
     publicKey: 'pk_live_71bf88a41666c28d7e035b7086eddedda3ba8c47',
     currency: "KES",
     metadata: {
-      name: user?.email || "guest@goalgenius.com",
+      name: user?.email || "guest@tipgenius.com",
       plan: subscription?.plan || '1X2',
     },
     text: 'Pay with Card',
@@ -214,7 +214,7 @@ export default function Subscription() {
         )}
 
         <div className="payment-methods">
-          <h3>Select Payment Method</h3>
+          {/*<h3>Select Payment Method</h3>
 
           <div className="method-tabs">
             <button
@@ -231,7 +231,7 @@ export default function Subscription() {
               <Smartphone size={20} />
               <span>M-Pesa</span>
             </button>
-          </div>
+          </div>*/}
 
           <div className="payment-form">
             {paymentMethod === PAYMENT_METHODS.MPESA && (

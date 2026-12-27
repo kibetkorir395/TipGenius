@@ -8,7 +8,7 @@ import { MdPending } from "react-icons/md";
 import { motion } from 'framer-motion';
 import { Trophy, Lock, EyeOff } from 'lucide-react';
 
-export default function TipCard({ tip, isAdmin, timeSlot, plan, today }) {
+export default function TipCard({ tip, isAdmin, isUserPremium, today }) {
     const [hidden, setHidden] = useState(true);
 
     useEffect(() => {
@@ -16,14 +16,10 @@ export default function TipCard({ tip, isAdmin, timeSlot, plan, today }) {
             setHidden(false);
         } else if (tip.date === today && tip.premium) {
             if (tip.status !== "finished") {
-                if (plan === null || (plan.timeSlot !== timeSlot)) {
+                if (!isUserPremium) {
                     setHidden(true);
                 } else {
-                    if (plan.type !== tip.type) {
-                        setHidden(true);
-                    } else {
-                        setHidden(false);
-                    }
+                    setHidden(false);
                 }
             } else {
                 setHidden(false);
@@ -31,11 +27,11 @@ export default function TipCard({ tip, isAdmin, timeSlot, plan, today }) {
         } else {
             setHidden(false);
         }
-    }, [plan, timeSlot, tip.type, isAdmin, tip.date, today, tip.premium, tip.status]);
+    }, [isUserPremium, tip.type, isAdmin, tip.date, today, tip.premium, tip.status]);
 
     const statusBadge = () => {
         if (tip.status === 'finished') {
-            return tip.won === 'won' 
+            return tip.won === 'won'
                 ? <span className="badge won"><Trophy size={12} /> Won</span>
                 : <span className="badge lost"><IoWarningOutline size={12} /> Lost</span>;
         }
@@ -46,7 +42,7 @@ export default function TipCard({ tip, isAdmin, timeSlot, plan, today }) {
     };
 
     return (
-        <motion.div 
+        <motion.div
             className={`tip-card ${hidden ? 'hidden' : ''} ${tip.premium ? 'premium' : ''}`}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -57,7 +53,7 @@ export default function TipCard({ tip, isAdmin, timeSlot, plan, today }) {
                 {tip.premium && <div className="premium-tag"><Lock size={10} /> PRO</div>}
                 {statusBadge()}
             </div>
-            
+
             <div className="tip-card-body">
                 <div className="teams">
                     <div className="team">
@@ -68,12 +64,12 @@ export default function TipCard({ tip, isAdmin, timeSlot, plan, today }) {
                         <span className="team-name">{hidden ? '???' : truncateTitle(tip.away, 40)}</span>
                     </div>
                 </div>
-                
+
                 <div className="pick-row">
                     <span className="pick-label">Pick</span>
                     <span className="pick-value">{hidden ? '???' : tip.pick}</span>
                 </div>
-                
+
                 <div className="tip-meta">
                     <div className="meta-item">
                         <IoTimeOutline size={14} />

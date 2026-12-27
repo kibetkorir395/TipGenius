@@ -24,7 +24,7 @@ export const pricings = [
     plan: "Weekly",
     billing: "Week",
     title: "Exclusive weekly access to expert tips",
-    price: 1950,
+    price: 2000,
     features: [
       "20+ odds daily",
       "7 Days Tips",
@@ -37,7 +37,7 @@ export const pricings = [
     plan: "Monthly",
     billing: "Month",
     title: "Comprehensive predictions for dedicated fans",
-    price: 4200,
+    price: 5000,
     features: [
       "20+ odds per day",
       "Priority Customer Support",
@@ -118,8 +118,8 @@ export const socialUrls = [
   { id: 1, icon: <IoLogoFacebook />, url: "https://www.facebook.com/profile.php?id=61570224237201", title: "Facebook" },
   { id: 2, icon: <FaTelegram />, url: "https://t.me/bet365gurus", title: "Telegram" },
   { id: 3, icon: <IoLogoWhatsapp />, url: "https://whatsapp.com/channel/0029VayjRf71t90afonqcy0b", title: "WhatsApp" },
-  { id: 4, icon: <PiXLogo />, url: "https://x.com/goalgeniusvip", title: "X(Twitter)" },
-  { id: 5, icon: <IoLogoInstagram />, url: "https://instagram.com/goalgenius.vip", title: "Instagram" },
+  { id: 4, icon: <PiXLogo />, url: "https://x.com/tipgeniusvip", title: "X(Twitter)" },
+  { id: 5, icon: <IoLogoInstagram />, url: "https://instagram.com/tipgenius.vip", title: "Instagram" },
 ];
 
 export const slides = [
@@ -139,7 +139,7 @@ export const slides = [
     id: 3,
     img: Image3,
     title: "Stay Updated with the Latest Football News and Trends",
-    link: "/news"
+    link: "/tips"//"/news"
   },
 ]
 

@@ -1,17 +1,17 @@
 import { initializeApp } from "firebase/app";
-import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, getAuth, signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 import { increment } from "firebase/database";
-import {addDoc, collection, doc, getDoc, getDocs, getFirestore, limit, query, updateDoc, where, orderBy, setDoc, startAfter } from "firebase/firestore";
+import { addDoc, collection, doc, getDoc, getDocs, getFirestore, limit, query, updateDoc, where, orderBy, setDoc, startAfter } from "firebase/firestore";
 import { getDownloadURL, getStorage, ref, uploadBytes } from "firebase/storage";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDdzgeQpJyKlalVoQ-q4-msajNdgss6OGU",
-  authDomain: "football2024-f741a.firebaseapp.com",
-  projectId: "football2024-f741a",
-  storageBucket: "football2024-f741a.appspot.com",
-  messagingSenderId: "988342307794",
-  appId: "1:988342307794:web:7b6093345325be89f4d60b",
-  measurementId: "G-GKR00LWSND"
+  apiKey: "AIzaSyCDIjesT9soI9PWTRpscOD1RiD9uM-Hw1I",
+  authDomain: "tipgenius-94c89.firebaseapp.com",
+  projectId: "tipgenius-94c89",
+  storageBucket: "tipgenius-94c89.firebasestorage.app",
+  messagingSenderId: "315156317406",
+  appId: "1:315156317406:web:aed03c54aaf43cb969ee4f",
+  measurementId: "G-5JWWRYBC0E"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -19,55 +19,48 @@ export const db = getFirestore(app);
 const storage = getStorage(app);
 export const auth = getAuth(app);
 
-export const signInUser = (email, password, setNotification) => {
-  signInWithEmailAndPassword(auth, email, password).then((userCredential) => {
-    setNotification({
-      isVisible: true,
-      type: 'success',
-      message: "Welcome Back!",
-    });
-  }).catch(async (error) => {
-    const errorMessage = await error.message;
-    setNotification({
-      isVisible: true,
-      type: 'error',
-      message: errorMessage,
-    });
-  });
-  return;
-}
-
-export const registerUser =(username, email, password, setNotification) => {
-  createUserWithEmailAndPassword(auth, email, password).then(async (userCredential) => {
+export const signInUser = async (email, password, setNotification, navigate, from, refreshUser, state) => {
+  signInWithEmailAndPassword(auth, email, password).then(async (userCredential) => {
     const user = userCredential.user;
     const userDocRef = doc(db, "users", user.email);
     const userDoc = await getDoc(userDocRef);
     if (userDoc.exists()) {
-      return setNotification({
-        isVisible: true,
-        type: 'error',
-        message: "The user already exists! Login insted.",
-      });
-    }
-    await setDoc(userDocRef, {
-      email: user.email,
-      username: username,
-      isPremium: false, 
-      subscription: null
-    }).then(async (response) => {
       setNotification({
         isVisible: true,
         type: 'success',
-        message: `User with ${user.email} has been registered successfully`,
+        message: "Welcome Back!",
       });
-    }).catch(async (error) => {
-      const errorMessage = await error.message;
-      setNotification({
-        isVisible: true,
-        type: 'error',
-        message: errorMessage,
+
+      if (refreshUser) {
+        await refreshUser(user.email);
+      }
+      navigate(from, { state }); // Add redirect*/
+    } else {
+      return await setDoc(userDocRef, {
+        email: user.email,
+        username: user.email.split("@")[0],
+        isPremium: false,
+        subscription: null
+      }).then(async (response) => {
+        setNotification({
+          isVisible: true,
+          type: 'success',
+          message: "Welcome Back!",
+        });
+
+        if (refreshUser) {
+          await refreshUser(user.email);
+        }
+        navigate(from, { state }); // Add redirect*/
+      }).catch(async (error) => {
+        const errorMessage = await error.message;
+        setNotification({
+          isVisible: true,
+          type: 'error',
+          message: errorMessage,
+        });
       });
-    });
+    }
   }).catch(async (error) => {
     const errorMessage = await error.message;
     setNotification({
@@ -76,21 +69,53 @@ export const registerUser =(username, email, password, setNotification) => {
       message: errorMessage,
     });
   });
-  return;
 }
 
+export const registerUser = async (username, email, password, setNotification, navigate, refreshUser) => {
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+
+    const userDocRef = doc(db, "users", user.email);
+
+    await setDoc(userDocRef, {
+      email: user.email,
+      username: username,
+      isPremium: false,
+      subscription: null
+    });
+
+    setNotification({
+      isVisible: true,
+      type: 'success',
+      message: `User with ${user.email} has been registered successfully`,
+    });
+
+    if (refreshUser) {
+      await refreshUser(user.email);
+    }
+    // Do NOT also navigate('/login') here — refreshUser handles navigation
+  } catch (error) {
+    setNotification({
+      isVisible: true,
+      type: 'error',
+      message: error.message,
+    });
+  }
+};
+
 export const updateUser = async (userId, isPremium, subscription, setNotification) => {
-  const usercollref = doc(db,'users', userId)
-  updateDoc(usercollref,{
-    isPremium, 
+  const usercollref = doc(db, 'users', userId)
+  updateDoc(usercollref, {
+    isPremium,
     subscription
-  }).then(response => { 
+  }).then(response => {
     setNotification({
       isVisible: true,
       type: 'success',
       message: "user data updated!",
     });
-  }).catch(error =>{
+  }).catch(error => {
     setNotification({
       isVisible: true,
       type: 'error',
@@ -100,16 +125,16 @@ export const updateUser = async (userId, isPremium, subscription, setNotificatio
 }
 
 export const updateUserPlan = async (userId, plan = null, setNotification) => {
-  const usercollref = doc(db,'users', userId)
-  updateDoc(usercollref,{
+  const usercollref = doc(db, 'users', userId)
+  updateDoc(usercollref, {
     plan,
-  } ).then(response => { 
+  }).then(response => {
     setNotification({
       isVisible: true,
       type: 'success',
       message: "user data updated!",
     });
-  }).catch(error =>{
+  }).catch(error => {
     setNotification({
       isVisible: true,
       type: 'error',
@@ -118,16 +143,35 @@ export const updateUserPlan = async (userId, plan = null, setNotification) => {
   })
 }
 
+export const updateUserLocality = async (userId, locality) => {
+  const usercollref = doc(db, 'users', userId)
+  updateDoc(usercollref, {
+    'locality': locality
+  }).then(response => {
+    /*setNotification({
+      isVisible: true,
+      type: 'success',
+      message: "user data updated!",
+    });*/
+  }).catch(error => {
+    /*setNotification({
+      isVisible: true,
+      type: 'error',
+      message: "An Unkown Error Occurred" + error.message,
+    });*/
+  })
+}
+
 export const getUser = async (userId, setUserData) => {
   const userDoc = await getDoc(doc(db, 'users', userId));
   if (userDoc.exists()) {
     setUserData(userDoc.data());
   } else {
-    console.error("User not found");
+    //console.error("User not found");
   }
 };
 
-export const getAllusers= async (setUsers, setLoading) => {
+/*export const getAllusers= async (setUsers, setLoading) => {
   setLoading(true);
   const usersCollectionRef = collection(db, "users");
 
@@ -141,6 +185,22 @@ export const getAllusers= async (setUsers, setLoading) => {
     setUsers(users);
     setLoading(false);
   }).catch(err => setLoading(false));
+};*/
+
+export const getAllusers = async (setUsers, setLoading) => {
+  setLoading(true);
+  try {
+    const usersCollectionRef = collection(db, "users");
+    const querySnapshot = await getDocs(usersCollectionRef);
+    const users = [];
+    querySnapshot.forEach((doc) => {
+      users.push({ id: doc.id, ...doc.data() });
+    });
+    setUsers(users);
+  } catch (err) {
+  } finally {
+    setLoading(false);
+  }
 };
 
 export const getNews = async (pagination, setNews, setNotification, category = null) => {
@@ -149,7 +209,7 @@ export const getNews = async (pagination, setNews, setNotification, category = n
     let q;
     // Add category filter if category is provided
     if (category) {
-    q = query(collection(db, "news"), where("category", "==", category), limit(pagination));
+      q = query(collection(db, "news"), where("category", "==", category), limit(pagination));
     } else {
       q = query(newsCollectionRef, orderBy("timestamp", "desc"), limit(pagination));
     }
@@ -170,18 +230,18 @@ export const getNews = async (pagination, setNews, setNotification, category = n
 };
 
 export const fetchData = async (
-  loading, 
-  lastDoc, 
-  setData, 
-  setLastDoc, 
-  setHasMore, 
-  setLoading, 
-  setNotification, 
+  loading,
+  lastDoc,
+  setData,
+  setLastDoc,
+  setHasMore,
+  setLoading,
+  setNotification,
   category = null
 ) => {
   if (loading) return; // Prevent duplicate calls
   setLoading(true);
-  
+
   try {
     const collectionRef = collection(db, "news");
     let q;
@@ -190,26 +250,26 @@ export const fetchData = async (
     if (category) {
       q = lastDoc
         ? query(
-            collectionRef,
-            where("category", "==", category),
-            orderBy("timestamp", "desc"),
-            startAfter(lastDoc),
-            limit(2)
-          )
+          collectionRef,
+          where("category", "==", category),
+          orderBy("timestamp", "desc"),
+          startAfter(lastDoc),
+          limit(2)
+        )
         : query(
-            collectionRef,
-            where("category", "==", category),
-            orderBy("timestamp", "desc"),
-            limit(2)
-          );
+          collectionRef,
+          where("category", "==", category),
+          orderBy("timestamp", "desc"),
+          limit(2)
+        );
     } else {
       q = lastDoc
         ? query(
-            collectionRef,
-            orderBy("timestamp", "desc"),
-            startAfter(lastDoc),
-            limit(2)
-          )
+          collectionRef,
+          orderBy("timestamp", "desc"),
+          startAfter(lastDoc),
+          limit(2)
+        )
         : query(collectionRef, orderBy("timestamp", "desc"), limit(2));
     }
 
@@ -241,7 +301,7 @@ export const getNewsItem = async (newsId, setNewsItem, setLoading) => {
   const newsDocRef = doc(db, "news", newsId);
   const newsDoc = await getDoc(newsDocRef);
   if (newsDoc.exists()) {
-    setNewsItem({id: newsDoc.id, ...newsDoc.data()})
+    setNewsItem({ id: newsDoc.id, ...newsDoc.data() })
   }
   setLoading(false);
   return;
@@ -249,7 +309,7 @@ export const getNewsItem = async (newsId, setNewsItem, setLoading) => {
 
 export const addContact = async (data, setNotification) => {
   const contactsDocRef = collection(db, "contacts");
-  await addDoc(contactsDocRef, {...data, responded: false}).then(async (userCredential) => {
+  await addDoc(contactsDocRef, { ...data, responded: false }).then(async (userCredential) => {
     setNotification({
       isVisible: true,
       type: 'success',
@@ -267,33 +327,33 @@ export const addContact = async (data, setNotification) => {
 
 export const addMailList = async (data, setNotification, setEmail) => {
   try {
-      // Reference to the document using email as the document ID
-      const mailDocRef = doc(db, "mail-list", data.email);
-      const mailDoc = await getDoc(mailDocRef);
+    // Reference to the document using email as the document ID
+    const mailDocRef = doc(db, "mail-list", data.email);
+    const mailDoc = await getDoc(mailDocRef);
 
-      // Check if the email already exists
-      if (mailDoc.exists()) {
-          return setNotification({
-            isVisible: true,
-            type: 'warning',
-            message: "The email already exists! Try a new one.",
-          });
-      }
-
-      // Add new email to the mail-list
-      await setDoc(mailDocRef, { ...data });
-      setNotification({
+    // Check if the email already exists
+    if (mailDoc.exists()) {
+      return setNotification({
         isVisible: true,
-        type: 'success',
-        message: "You are now subscribed to our newsletter.",
+        type: 'warning',
+        message: "The email already exists! Try a new one.",
       });
-      setEmail("");
+    }
+
+    // Add new email to the mail-list
+    await setDoc(mailDocRef, { ...data });
+    setNotification({
+      isVisible: true,
+      type: 'success',
+      message: "You are now subscribed to our newsletter.",
+    });
+    setEmail("");
   } catch (error) {
-      setNotification({
-        isVisible: true,
-        type: 'error',
-        message: error.message || "An error occurred while subscribing.",
-      });
+    setNotification({
+      isVisible: true,
+      type: 'error',
+      message: error.message || "An error occurred while subscribing.",
+    });
   }
 };
 
@@ -357,11 +417,11 @@ export const addNews = async (data, setNotification, setLoading) => {
   if (data.image) {
     const imageRef = ref(storage, `blogs/${data.image.name.split(" ").join("_")}`);
     const metadata = {
-        contentType: 'blogs/jpeg',
+      contentType: 'blogs/jpeg',
     };
     await uploadBytes(imageRef, data.image, metadata).then((response) => {
       return getDownloadURL(response.ref);
-    }).then(async(downloadURL) => {
+    }).then(async (downloadURL) => {
       await addDoc(newsDocRef, {
         title: data.title,
         description: data.description,
@@ -387,13 +447,13 @@ export const addNews = async (data, setNotification, setLoading) => {
     });
     setLoading(false);
   };
-  
+
 };
 
 export const updateNews = async (id, data, setLoading, setNotification) => {
   setLoading(true);
   const newsDocRef = doc(db, "news", id);
-  
+
   if (data.image) {
     const imageRef = ref(storage, `blogs/${data.image.name.split(" ").join("_")}`);
     const metadata = {
@@ -454,7 +514,7 @@ export const getTips = async (setTips, setLoading, currentDate) => {
   const tips = [];
   await getDocs(q).then((data) => {
     data.forEach((doc) => {
-      tips.push({id: doc.id, ...doc.data()});
+      tips.push({ id: doc.id, ...doc.data() });
     });
   }).then(() => {
     setTips(tips);
@@ -463,3 +523,7 @@ export const getTips = async (setTips, setLoading, currentDate) => {
     setLoading(false);
   })
 };
+
+export const sendPasswordReset = async (email) => {
+  return await sendPasswordResetEmail(auth, email);
+}

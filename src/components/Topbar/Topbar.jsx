@@ -5,7 +5,7 @@ import { socialUrls } from '../../data';
 
 export default function Topbar() {
   return (
-    <motion.div 
+    <motion.div
       className='topbar'
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -14,7 +14,7 @@ export default function Topbar() {
       <div className="topbar-content">
         <span className="topbar-text">Expert Football Predictions & Tips</span>
         <div className="topbar-socials">
-          {socialUrls.map(social => (
+          {/*socialUrls.map(social => (
             <motion.a
               key={social.id}
               href={social.url}
@@ -26,7 +26,7 @@ export default function Topbar() {
             >
               {social.icon}
             </motion.a>
-          ))}
+          ))*/}
         </div>
       </div>
     </motion.div>
