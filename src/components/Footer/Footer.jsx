@@ -114,7 +114,7 @@ const Footer = () => {
                 <div className="footer-bottom">
                     <p>&copy; {new Date().getFullYear()} Tip Genius. All rights reserved.</p>
                     <div className="footer-meta">
-                        <span><Mail size={14} /> support@tipgenius.com</span>
+                        {/*<span><Mail size={14} /> support@tipgenius.com</span>*/}
                         <span><MapPin size={14} /> Kenya</span>
                     </div>
                 </div>

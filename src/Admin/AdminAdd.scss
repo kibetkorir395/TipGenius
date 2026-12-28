@@ -1,6 +1,7 @@
 .admin-tips {
   width: 100%;
-  min-height: calc(100vh - 102px);
+  //min-height: calc(100vh - 102px);
+  min-height: calc(100vh - 70px);
   padding: 40px 20px;
   background: linear-gradient(180deg, var(--light-color) 0%, var(--light-blue) 100%);
   display: flex;
