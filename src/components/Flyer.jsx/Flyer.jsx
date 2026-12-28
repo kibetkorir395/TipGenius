@@ -20,7 +20,7 @@ export default function Flyer() {
         </div>
         <h2>Welcome to the Home of Football Predictions!</h2>
         <p>Ready to make smarter predictions? Join us and access expert insights and real-time match analysis.</p>
-        <NavLink to="/subscribe" className="btn" state={{ from: location, subscription: pricings[0]}}>
+        <NavLink to={"/pricing"/*"/subscribe"*/} className="btn" state={{ from: location, subscription: pricings[0] }}>
           Subscribe Now <ArrowRight size={18} />
         </NavLink>
       </div>

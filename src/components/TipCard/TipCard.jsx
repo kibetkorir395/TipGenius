@@ -67,7 +67,7 @@ export default function TipCard({ tip, isAdmin, isUserPremium, today }) {
 
                 <div className="pick-row">
                     <span className="pick-label">Pick</span>
-                    <span className="pick-value">{hidden ? '???' : tip.pick}</span>
+                    <span className="pick-value">{/*hidden ? '???' : */tip.pick}</span>
                 </div>
 
                 <div className="tip-meta">

@@ -26,7 +26,7 @@ export const Register = () => {
       setProcessing(true);
       const refreshUser = async (email) => {
         await getUser(email, setUser);
-        navigate('/subscribe', {
+        navigate('/pricing', {//'/subscribe',
           state: { to, subscription: pricings[1] }
         });
       };

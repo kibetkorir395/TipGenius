@@ -19,7 +19,7 @@ export const Login = () => {
   const setNotification = useSetRecoilState(notificationState);
   const location = useLocation();
   const navigate = useNavigate();
-  const to = location.state?.to || '/subscribe';
+  const to = location.state?.to || '/pricing';//'/subscribe';
 
   const handleLogin = (e) => {
     e.preventDefault();
