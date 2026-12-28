@@ -44,7 +44,7 @@ export default function Home() {
     <div className='Home'>
       <ScrollToTop />
       <AppHelmet title={""} />
-      <AlertAction />
+      {/*<AlertAction />*/}
       {/*<Slider />
       <Featured />*/}
       <Tips />
