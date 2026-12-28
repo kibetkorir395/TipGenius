@@ -5,7 +5,7 @@ import { useRecoilState } from 'recoil';
 import { userState } from '../../recoil/atoms';
 import { signOut } from 'firebase/auth';
 import { auth } from '../../firebase';
-import { Menu, X, User, LogOut, ChevronDown } from 'lucide-react';
+import { Menu, X, LogOut, ChevronDown, Sun, Moon } from 'lucide-react';
 import './Navbar.scss';
 
 const Navbar = () => {
@@ -13,26 +13,33 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [user, setUser] = useRecoilState(userState);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
   const location = useLocation();
+
+  // Sync theme with <html data-theme="...">
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   const navLinks = [
     { path: '/', label: 'Home' },
     { path: '/pricing', label: 'Pricing' },
     { path: '/tips', label: 'Tips' },
-    //{ path: '/news', label: 'News' },
     { path: '/about', label: 'About' },
   ];
 
   const adminLinks = [
     { path: '/add-tip', label: 'Add Tip' },
-    //{ path: '/add-post', label: 'Add Post' },
     { path: '/users', label: 'Users' },
   ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -95,11 +102,21 @@ const Navbar = () => {
           )}
         </nav>
 
+        {/* Desktop Actions + Theme Toggle */}
         <div className="navbar-actions">
+          <button
+            onClick={toggleTheme}
+            className="btn-icon theme-toggle"
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            aria-label="Toggle theme"
+          >
+            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+
           {user ? (
             <div className="user-menu">
               <span className="user-email">{user.username || user.email?.split('@')[0]}</span>
-              <button onClick={handleLogout} className="btn-icon" title="Logout">
+              <button onClick={handleLogout} className="btn-icon logout-btn" title="Logout">
                 <LogOut size={18} />
               </button>
             </div>
@@ -111,9 +128,21 @@ const Navbar = () => {
           )}
         </div>
 
-        <button className="mobile-toggle" onClick={() => setIsOpen(!isOpen)}>
-          {isOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* Mobile Controls (Theme Toggle + Hamburger) */}
+        <div className="mobile-controls">
+          <button
+            onClick={toggleTheme}
+            className="btn-icon theme-toggle"
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            aria-label="Toggle theme"
+          >
+            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+
+          <button className="mobile-toggle" onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

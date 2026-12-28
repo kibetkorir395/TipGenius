@@ -10,9 +10,45 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
+  // ...keep existing layout rules...
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--light-grey);
+
   &.scrolled {
     background: rgba(255, 255, 255, 0.98);
     box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+  }
+
+
+  // Shared circular icon button style (used by Theme Toggle & Logout)
+  .btn-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--light-blue);
+    color: var(--dark-grey);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+
+    &.theme-toggle:hover {
+      background: var(--blue);
+      color: #ffffff;
+    }
+
+    &.logout-btn:hover {
+      background: var(--light-red);
+      color: var(--red);
+    }
+  }
+
+  .mobile-controls {
+    display: none;
+    align-items: center;
+    gap: 8px;
   }
 
   .navbar-container {
@@ -36,6 +72,7 @@
 
     .logo-text {
       color: var(--dark);
+
       &.accent {
         color: var(--blue);
       }
@@ -239,17 +276,27 @@
   }
 }
 
+// Dark mode navbar background override
+[data-theme="dark"] .navbar,
+.dark .navbar {
+  background: rgba(18, 19, 33, 0.9);
+
+  &.scrolled {
+    background: rgba(18, 19, 33, 0.98);
+  }
+}
+
 @media (max-width: 768px) {
   .navbar {
-    .navbar-nav {
-      display: none;
-    }
 
+    .navbar-nav,
     .navbar-actions {
       display: none;
     }
 
-    .mobile-toggle {
+    .mobile-controls,
+    .mobile-toggle,
+    .mobile-menu {
       display: flex;
     }
 

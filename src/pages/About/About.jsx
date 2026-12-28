@@ -84,7 +84,7 @@ const About = () => {
                 ))}
             </motion.div>
 
-            <div className="about-cta">
+            {/*<div className="about-cta">
                 <div className="about-cta-content">
                     <h2>Join Our Community</h2>
                     <p>Become part of a thriving community that shares your passion for football.</p>
@@ -97,7 +97,7 @@ const About = () => {
                         </NavLink>
                     </div>
                 </div>
-            </div>
+            </div>*/}
 
             <Faq />
 

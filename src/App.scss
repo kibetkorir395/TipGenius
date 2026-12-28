@@ -21,9 +21,10 @@
   --light-green: #c6f6d5;
   --light-color: #f7fafc;
   --accent: #059212;
-  --accent-light: #e8f5e9;
+  --accent-neon: #39ff14;
+  --accent-light: #eaffea;
 
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   line-height: 1.6;
   font-weight: 400;
   font-synthesis: none;
@@ -32,7 +33,62 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-*, *::before, *::after {
+/* Dark Mode Overrides */
+[data-theme="dark"],
+.dark {
+  /* Inverted Core Surfaces & Text */
+  --lite: #121321;
+  /* Deep navy-slate background */
+  --dark: #f1f5f9;
+  /* Crisp off-white primary text */
+  --light-color: #1a1c30;
+  /* Elevated card / surface background */
+
+  /* Greys & Borders */
+  --light-grey: #2a2d45;
+  /* Subtle dark borders & dividers */
+  --grey: #94a3b8;
+  /* Muted text (boosted for dark contrast) */
+  --dark-grey: #cbd5e1;
+  /* Secondary text */
+  --transparent: rgba(255, 255, 255, 0.05);
+
+  /* Brand Green / "Blue" Palette */
+  --blue: #22c55e;
+  /* Brighter emerald for dark backgrounds */
+  --light-blue: rgba(34, 197, 94, 0.14);
+  /* Deep translucent pill bg */
+  --dark-blue: #4ade80;
+  /* High-contrast hover/active green */
+
+  /* Semantic Status Colors (Adjusted for dark contrast) */
+  --red: #f87171;
+  --light-red: rgba(248, 113, 113, 0.14);
+  --dark-red: #fca5a5;
+
+  --yellow: #fbbf24;
+  --light-yellow: rgba(251, 191, 36, 0.14);
+  --dark-yellow: #fcd34d;
+
+  --green: #4ade80;
+  --light-green: rgba(74, 222, 128, 0.14);
+  --dark-green: #86efac;
+
+  /* Accents */
+  --accent: #22c55e;
+  --accent-neon: #39ff14;
+  --accent-light: rgba(57, 255, 20, 0.12);
+
+  /* Deeper Shadows */
+  --dark-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.25);
+  --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -138,7 +194,7 @@ body {
       left: -100%;
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
       transition: left 0.5s;
     }
 
@@ -217,8 +273,13 @@ body {
 }
 
 @keyframes shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 /* Card hover effects */
@@ -273,7 +334,10 @@ body {
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

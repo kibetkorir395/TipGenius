@@ -2,7 +2,7 @@ import { useState } from 'react';
 import './Faq.scss';
 import { faqs } from '../../data';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, Circle as HelpCircle } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 export default function Faq() {
   const [activeFaq, setActiveFaq] = useState(null);
@@ -21,8 +21,7 @@ export default function Faq() {
       transition={{ duration: 0.6 }}
     >
       <div className="faq-header">
-        <HelpCircle size={32} className="faq-icon" />
-        <h1>Frequently Asked Questions</h1>
+        <h1>What people ask:</h1>
         <h2>Everything you need to know</h2>
       </div>
       <div className="accordion">

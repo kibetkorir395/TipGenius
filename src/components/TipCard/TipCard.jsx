@@ -49,8 +49,16 @@ export default function TipCard({ tip, isAdmin, isUserPremium, today }) {
             transition={{ duration: 0.3 }}
         >
             <div className="tip-card-header">
-                <div className="tip-type">{tip.type}</div>
-                {tip.premium && <div className="premium-tag"><Lock size={10} /> PRO</div>}
+                {/*<div className="tip-type">{tip.type}</div>*/}
+                <div className="meta-item">
+                    <IoTimeOutline size={14} />
+                    <span>{tip.time}</span>
+                </div>
+
+                <div className="meta-item odds">
+                    <span>@{tip.odd}</span>
+                </div>
+                {/*tip.premium && <div className="premium-tag"><Lock size={10} /> PRO</div>*/}
                 {statusBadge()}
             </div>
 
@@ -66,19 +74,27 @@ export default function TipCard({ tip, isAdmin, isUserPremium, today }) {
                 </div>
 
                 <div className="pick-row">
-                    <span className="pick-label">Pick</span>
-                    <span className="pick-value">{/*hidden ? '???' : */tip.pick}</span>
+                    <div className="pick-row-container">
+                        <span className="pick-label">Pick</span>
+                        <span className="pick-value pick">{/*hidden ? '???' : */tip.pick}</span>
+                    </div>
+
+                    <div className="pick-row-container">
+                        <span className="pick-label">Results</span>
+                        <span className="pick-value">{tip.results?.trim() || "???"}</span>
+                    </div>
                 </div>
 
-                <div className="tip-meta">
+                {/*<div className="tip-meta">
                     <div className="meta-item">
                         <IoTimeOutline size={14} />
                         <span>{tip.time}</span>
                     </div>
+
                     <div className="meta-item odds">
                         <span>@{tip.odd}</span>
                     </div>
-                </div>
+                </div>*/}
             </div>
 
             {isAdmin && (
